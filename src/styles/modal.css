@@ -1,0 +1,96 @@
+.modal-tittle-1{
+  margin:20px 0;
+}
+
+@media (min-width: 768px) {
+    .modal-imagen-contenedor img{
+      width:25% !important;
+    }
+}
+.modal-tittle-2 p{
+  font-size: 35px;
+  color: #fff;
+}
+
+.modal-saludo{
+  font-family:var(--fuenteSecundaria);
+  font-size: 20px;
+  color:var(--colorSecundario);
+}
+
+.modal-familia{
+  color:var(--colorSecundario);
+}
+.modal-content{
+  margin-bottom: 20px;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--colorSecundario);
+}
+
+/* FONDO OSCURO DEL MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:var(--colorPrincipal);
+
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.modal-overlay.ReactModal__Overlay--after-open {
+  opacity: 1;
+}
+
+.modal-overlay.ReactModal__Overlay--before-close {
+  opacity: 0;
+}
+
+/* CONTENIDO DEL MODAL */
+
+.modal-contenido {
+  position: relative;
+  width: 80%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 20px;
+  text-align: center;
+
+  border: none;
+  border-radius: 15px;
+  outline: none;
+
+  background: var(--colorPrincipal);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+/* ENTRADA */
+
+.ReactModal__Content--after-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* SALIDA */
+
+.ReactModal__Content--before-close {
+  opacity: 0;
+  transform: translateY(-15px) scale(0.98);
+}
+

@@ -1,0 +1,151 @@
+.invitacion-entrada {
+  animation: aparecerInvitacion 900ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  animation-delay: 250ms;
+}
+
+@keyframes aparecerInvitacion {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/*FONDO */
+.imagen-fondo{
+ position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover; /* clave: evita la distorsión */
+  z-index: -1;       /* para que quede detrás del contenido */
+}
+
+/*HEADER*/
+.card-header{
+  
+}
+.card-header h1{
+  color:var(--colorTexto);
+  font-family:var(--fuenteCursiva);
+  text-align:center;
+  font-size:40px
+}
+.card-header h2{
+  text-align:center;
+  color:var(--colorSecundario);
+  font-style:italic;
+  font-size:18px;
+}
+.card-header div{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content: center;
+}
+
+/*PAPAS*/
+.card-papas p{
+  
+  text-align:center;
+  font-family: var(--fuenteSecundaria);
+  color:var(--colorSecundario);
+  font-size:18px;
+}
+.card-papas p:last-of-type{
+  margin-top:30px;
+}
+.card-papas h2{
+  color:var(--colorTexto);
+  text-align:center;
+  font-family: var(--fuenteTerciaria);
+  font-size: 16px;
+}
+
+.fecha-container{
+  padding:30px 0;
+  background-color:var(--colorTexto);
+}
+
+.papas-container{
+  margin:50px 0;
+  text-align:center;
+  font-family:var(--fuenteTerciaria);
+  font-style:italic;
+  color:var(--colorSecundario);
+}
+.papas-container p{
+  margin:20px 0;
+}
+
+/*ORACION*/
+.banner-oracion{
+  margin:100px 0;
+}
+
+/*UBICACIONES*/
+.card-horarios{
+  margin-top:-10px;
+  color:var(--colorFondo);
+}
+.card-horarios div{
+
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content:center;
+}
+
+.card-horarios-titulo{
+  font-size: 24px;
+  font-family: var(--fuenteSecundaria);
+  
+}
+.card-horarios-item h2{
+  font-size:16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+.card-horarios-direccion{
+  font-family: var(--fuenteSecundaria);
+}
+.card-horarios-direccion p{
+  font-size: 15px;
+  text-align:center;
+}
+/*CONFIRMACION*/
+.lugares{
+  width:100%;
+  background-color: var(--colorPrincipal);
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family:var(--fuenteSecundaria);
+  padding:20px 0;
+}
+.lugares p{
+  font-size: 30px;
+}
+.lugares h2{
+  font-size: 120px;
+}
+.lugares span{
+  margin-top:-30px;
+  font-size: 28px;
+  font-style: italic;
+  font-family:var(--fuentePrincipal);
+
+}
+.banner-dress{
+  margin-top:30px;
+}
+

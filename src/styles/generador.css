@@ -1,0 +1,741 @@
+* {
+  box-sizing: border-box;
+}
+
+.generador {
+  --gen-rosa: #BD7B82;
+  --gen-rosa-claro: #efd9d1;
+  --gen-fondo: #f4eeed; 
+  --gen-verde: #999b84;
+  --gen-texto: #D69EA6;
+  --gen-gris: #817a77;
+  --gen-blanco: #ffffff;
+  --gen-borde: #e8e0dd;
+
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f8f2f0 0%,
+      #ffffff 340px
+    );
+
+  color: var(--gen-texto);
+
+  padding:
+    28px
+    16px
+    50px;
+
+  font-family:
+    "Mulish",
+    sans-serif;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.generador-header {
+  width: 100%;
+  max-width: 720px;
+
+  margin:
+    0 auto
+    24px;
+
+  text-align: center;
+}
+
+.generador-marca {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--gen-verde);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+}
+
+.generador-header h1 {
+  margin: 0;
+
+  font-size: clamp(
+    30px,
+    9vw,
+    44px
+  );
+
+  font-weight: 700;
+
+  line-height: 1.1;
+}
+
+.generador-header p {
+  max-width: 420px;
+
+  margin:
+    12px auto
+    0;
+
+  color: var(--gen-gris);
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+========================================================= */
+
+.generador-estadisticas {
+  width: 100%;
+  max-width: 520px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 10px;
+
+  margin:
+    0 auto
+    22px;
+}
+
+.generador-estadisticas div {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 84px;
+
+  padding: 12px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.9
+    );
+
+  border:
+    1px solid
+    var(--gen-borde);
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 20px
+    rgba(
+      79,
+      74,
+      72,
+      0.05
+    );
+}
+
+.generador-estadisticas strong {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.generador-estadisticas span {
+  margin-top: 6px;
+
+  color: var(--gen-gris);
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   CONTROLES
+========================================================= */
+
+.generador-controles {
+  width: 100%;
+  max-width: 720px;
+
+  margin:
+    0 auto
+    26px;
+}
+
+
+/* =========================================================
+   BUSCADOR
+========================================================= */
+
+.generador-buscador {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding:
+    5px
+    10px
+    5px
+    14px;
+
+  background:
+    var(--gen-blanco);
+
+  border:
+    1px solid
+    var(--gen-borde);
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 5px 20px
+    rgba(
+      79,
+      74,
+      72,
+      0.06
+    );
+}
+
+.generador-buscador input {
+  width: 100%;
+
+  min-width: 0;
+
+  padding:
+    12px
+    0;
+
+  border: none;
+  outline: none;
+
+  background:
+    transparent;
+
+  color:
+    var(--gen-texto);
+
+  font-family: inherit;
+
+  font-size: 16px;
+}
+
+.generador-buscador input::placeholder {
+  color: #aaa3a0;
+}
+
+.generador-limpiar {
+  flex: 0 0 auto;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 50%;
+
+  background:
+    var(--gen-fondo);
+
+  color:
+    var(--gen-texto);
+
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+.generador-filtros {
+  display: flex;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  margin-top: 12px;
+
+  padding-bottom: 4px;
+
+  scrollbar-width: none;
+}
+
+.generador-filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.generador-filtros button {
+  flex: 0 0 auto;
+
+  padding:
+    9px
+    15px;
+
+  border:
+    1px solid
+    var(--gen-borde);
+
+  border-radius: 100px;
+
+  background:
+    var(--gen-blanco);
+
+  color:
+    var(--gen-gris);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    0.2s ease;
+}
+
+.generador-filtros button.activo {
+  background:
+    var(--gen-rosa);
+
+  border-color:
+    var(--gen-rosa);
+
+  color:
+    var(--gen-blanco);
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   RESULTADOS
+========================================================= */
+
+.generador-resultados {
+  width: 100%;
+  max-width: 720px;
+
+  margin: 0 auto;
+}
+
+.generador-resultados-header {
+  margin-bottom: 10px;
+
+  color:
+    var(--gen-gris);
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.generador-card {
+  width: 100%;
+
+  margin-bottom: 14px;
+
+  padding: 18px;
+
+  background:
+    var(--gen-blanco);
+
+  border:
+    1px solid
+    var(--gen-borde);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 30px
+    rgba(
+      79,
+      74,
+      72,
+      0.06
+    );
+}
+
+.generador-card-header {
+  display: flex;
+
+  align-items:
+    flex-start;
+
+  justify-content:
+    space-between;
+
+  gap: 12px;
+}
+
+.generador-card-header > div {
+  min-width: 0;
+}
+
+.generador-tipo {
+  display: inline-block;
+
+  margin-bottom: 5px;
+
+  color:
+    var(--gen-verde);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    1.2px;
+}
+
+.generador-card h2 {
+  margin: 0;
+
+  font-size: 18px;
+  line-height: 1.3;
+
+  overflow-wrap:
+    anywhere;
+}
+
+.generador-id {
+  flex: 0 0 auto;
+
+  padding:
+    5px
+    8px;
+
+  background:
+    var(--gen-fondo);
+
+  border-radius: 7px;
+
+  color:
+    var(--gen-gris);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   INTEGRANTES
+========================================================= */
+
+.generador-integrantes {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 13px;
+}
+
+.generador-integrantes span {
+  padding:
+    5px
+    9px;
+
+  background:
+    #faf7f6;
+
+  border-radius:
+    100px;
+
+  color:
+    var(--gen-gris);
+
+  font-size:
+    11px;
+}
+
+
+/* =========================================================
+   URL
+========================================================= */
+
+.generador-url {
+  width: 100%;
+
+  overflow: hidden;
+
+  margin-top: 15px;
+
+  padding:
+    10px
+    12px;
+
+  background:
+    var(--gen-fondo);
+
+  border-radius:
+    9px;
+
+  color:
+    var(--gen-gris);
+
+  font-size:
+    11px;
+
+  white-space:
+    nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+/* =========================================================
+   BOTÓN COPIAR
+========================================================= */
+
+.generador-copiar {
+  width: 100%;
+
+  min-height: 46px;
+
+  margin-top: 11px;
+
+  border: none;
+
+  border-radius:
+    11px;
+
+  background:
+    var(--gen-texto);
+
+  color:
+    var(--gen-blanco);
+
+  font-family:
+    inherit;
+
+  font-size:
+    14px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.generador-copiar:active {
+  transform:
+    scale(0.98);
+}
+
+.generador-copiar.copiado {
+  background:
+    var(--gen-verde);
+}
+
+
+/* =========================================================
+   SIN RESULTADOS
+========================================================= */
+
+.generador-vacio {
+  padding:
+    50px
+    20px;
+
+  text-align:
+    center;
+
+  color:
+    var(--gen-gris);
+}
+
+.generador-vacio > span {
+  font-size:
+    30px;
+}
+
+.generador-vacio h2 {
+  margin:
+    12px
+    0
+    5px;
+
+  color:
+    var(--gen-texto);
+
+  font-size:
+    18px;
+}
+
+.generador-vacio p {
+  margin: 0;
+
+  font-size:
+    13px;
+}
+
+
+/* =========================================================
+   COPIAR TODOS
+========================================================= */
+
+.generador-todos {
+  width: 100%;
+  max-width: 720px;
+
+  margin:
+    30px auto
+    0;
+
+  padding-top:
+    20px;
+
+  border-top:
+    1px solid
+    var(--gen-borde);
+}
+
+.generador-todos button {
+  width: 100%;
+
+  min-height:
+    48px;
+
+  border:
+    1px solid
+    var(--gen-rosa);
+
+  border-radius:
+    12px;
+
+  background:
+    transparent;
+
+  color:
+    #a7786d;
+
+  font-family:
+    inherit;
+
+  font-size:
+    14px;
+
+  font-weight:
+    700;
+
+  cursor:
+    pointer;
+}
+
+
+/* =========================================================
+   TABLET / DESKTOP
+========================================================= */
+
+@media (min-width: 700px) {
+
+  .generador {
+    padding:
+      45px
+      24px
+      70px;
+  }
+
+
+  .generador-card {
+    padding:
+      22px;
+  }
+
+
+  .generador-copiar {
+    width:
+      auto;
+
+    min-width:
+      180px;
+
+    padding:
+      0
+      24px;
+
+    display:
+      block;
+
+    margin-left:
+      auto;
+  }
+
+
+  .generador-todos button {
+    width:
+      auto;
+
+    display:
+      block;
+
+    margin-left:
+      auto;
+
+    padding:
+      0
+      25px;
+  }
+
+}
+
+.generador-compartir {
+  width: 100%;
+  min-height: 46px;
+
+  margin-top: 14px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: var(--gen-rosa);
+
+  color: var(--gen-blanco);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.generador-compartir:active {
+  transform: scale(0.98);
+}
+
+/*
+  Como ahora hay dos botones,
+  quitamos un poquito de espacio
+  al segundo.
+*/
+
+.generador-compartir
++ .generador-copiar {
+  margin-top: 8px;
+}
